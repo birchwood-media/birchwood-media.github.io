@@ -32,7 +32,7 @@ theme: minima
 plugins:
   - jekyll-feed
 
-include: [admin]
+include: [admin]  
 
 # Exclude from processing.
 # The following items will not be processed, by default.
