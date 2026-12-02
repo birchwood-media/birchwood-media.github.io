@@ -1,8 +1,9 @@
 # config.yml
 
 backend:
-  name: git-gateway
+  name: github
   branch: main # Branch to update (optional; defaults to master)
+  repo: birchwood-media/birchwood-media.git.io
 media_folder: 'assets/uploads'
 collections:
   - name: 'blog'
@@ -10,8 +11,4 @@ collections:
     folder: '_posts/'
     fields:
       - { name: Title }
-backend:
-  name: github
-  repo: birchwood-media/birchwood-media.git.io # Path to your GitHub repository
-  # optional, defaults to master
-  # branch: main
+
