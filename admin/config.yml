@@ -1,8 +1,8 @@
 backend: 
-  name: github
-  branch: main 
-  repo: birchwood-media/birchwood-media.github.io
-  base_url: https://relaxed-hotteok-fcee2f.netlify.app
+  backend:
+  name: turbo-github
+  turbo_site_id: 9e9ebc66-e63e-4b6b-92a3-326844b32997
+
 
 media_folder: 'assets/uploads' 
 public_folder: '/assets/uploads' 
