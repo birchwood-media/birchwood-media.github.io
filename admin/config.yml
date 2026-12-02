@@ -8,14 +8,58 @@ media_folder: 'assets/uploads'
 public_folder: '/assets/uploads' 
 
 collections:
-  - name: blog
-    label: Blog
-    folder: _posts
+  - name: "posts"
+    label: "Blog Posts"
+    folder: "_posts"
     create: true
-    extension: md
-    format: frontmatter
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    preview_path: "blog/{{slug}}"
     fields:
-      - { label: Title, name: title, widget: string }
-      - { label: Date, name: date, widget: datetime }
-      - { label: Body, name: body, widget: markdown }
+      - { label: "Layout", name: "layout", widget: "hidden", default: "post" }
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "string", hint: "150-160 characters for SEO" }
+      - { label: "Publish Date", name: "date", widget: "datetime" }
+      - { label: "Cover Image", name: "image", widget: "image", required: false }
+      - label: "Category"
+        name: "category"
+        widget: "select"
+        options: ["Tutorial", "Blog", "Themes", "SEO", "Comparison"]
+      - label: "Tags"
+        name: "tags"
+        widget: "list"
+      - { label: "Featured Post", name: "featured", widget: "boolean", default: false }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "pages"
+    label: "Pages"
+    files:
+      - label: "About"
+        name: "about"
+        file: "_pages/about.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Body", name: "body", widget: "markdown" }
+      - label: "Contact"
+        name: "contact"
+        file: "_pages/contact.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Body", name: "body", widget: "markdown" }
+  
+  - name: "themes"
+    label: "Themes"
+    folder: "_themes"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Demo URL", name: "demo_url", widget: "string" }
+      - { label: "GitHub URL", name: "github_url", widget: "string" }
+      - { label: "Stars", name: "stars", widget: "number" }
+      - label: "Price Type"
+        name: "price_type"
+        widget: "select"
+        options: ["free", "premium"]
+      - { label: "Card Image", name: "card_image", widget: "image" }
+      - { label: "Body", name: "body", widget: "markdown" }
