@@ -1,9 +1,9 @@
 # config.yml
 
-backend:
+backend: 
   name: github
-  branch: main # Branch to update (optional; defaults to master)
-  repo: birchwood-media/birchwood-media.git.io
+  branch: main 
+  repo: birchwood-media/birchwood-media.github.io
 media_folder: 'assets/uploads'
 collections:
   - name: 'blog'
