@@ -1,14 +1,17 @@
-# config.yml
-
 backend: 
   name: github
   branch: main 
   repo: birchwood-media/birchwood-media.github.io
-media_folder: 'assets/uploads'
-collections:
-  - name: 'blog'
-    label: 'Blog'
-    folder: '_posts/'
-    fields:
-      - { name: Title }
+  base_url: https://relaxed-hotteok-fcee2f.netlify.app
 
+media_folder: 'assets/uploads' 
+public_folder: '/assets/uploads' 
+
+collections: 
+  - name: 'blog' 
+    label: 'Blog' 
+    folder: '_posts' 
+    create: true 
+    fields: 
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Body", name: "body", widget: "markdown" }
